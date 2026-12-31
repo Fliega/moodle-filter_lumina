@@ -121,7 +121,7 @@ Install the [Lumina Gallery](https://github.com/Fliega/moodle-mod_lumina) first.
 
 - Questions, bug reports and feature requests: [SUPPORT.md](SUPPORT.md)
 - Security problems: [SECURITY.md](SECURITY.md)
-- Development and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md), [developer guide](docs/DEVELOPER.md), [test plan](docs/TEST_PLAN.md)
+- Development and pull requests: [CONTRIBUTING.md](CONTRIBUTING.md), [test plan](docs/TEST_PLAN.md)
 - Version history: [CHANGELOG.md](CHANGELOG.md)
 - Notes on upgrades: [UPGRADING.md](UPGRADING.md)
 
