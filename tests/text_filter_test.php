@@ -162,11 +162,17 @@ final class text_filter_test extends \advanced_testcase {
         $pictures = $this->pictures($html);
         $this->assertSame(['https://example.com/1.jpg?a=1&b=2', '/x/2.jpg', 'pix/3.jpg?t=1:2'], array_column($pictures, 'full'));
         $this->assertSame(['A & "B"', 300], [$pictures[0]['alt'], $pictures[0]['width']]);
+        // The measures in the text give the proportions. The file itself may be larger.
+        $this->assertFalse($pictures[0]['measured']);
         $this->assertSame('Two words', $pictures[1]['caption']);
         $this->assertStringNotContainsString('script:', $html);
         $two = '<img src="/1.jpg" alt="Old"><img src="/2.jpg" alt="New">';
         $pictures = $this->pictures($this->filter("[lumina layout=compare]{$two}[/lumina]"));
         $this->assertSame(['New', 'Old'], [$pictures[0]['alt'], $pictures[0]['before']['alt']]);
+        // One measure alone gives no proportions.
+        $two = '<img src="/1.jpg" alt="Old" width="800"><img src="/2.jpg" alt="New" width="800">';
+        $after = $this->pictures($this->filter("[lumina layout=compare]{$two}[/lumina]"))[0];
+        $this->assertSame([4, 3, false], [$after['width'], $after['height'], $after['measured']]);
     }
 
     /**

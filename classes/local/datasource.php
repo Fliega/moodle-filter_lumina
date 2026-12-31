@@ -261,6 +261,7 @@ class datasource {
                 'caption' => $this->caption($image),
                 'width' => (int) $image->getAttribute('width'),
                 'height' => (int) $image->getAttribute('height'),
+                'scaled' => true,
             ];
         }
         return array_slice($pictures, 0, $this->limit(self::MAX_PICTURES));
