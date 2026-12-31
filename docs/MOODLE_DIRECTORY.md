@@ -1,4 +1,4 @@
-# Listing for the Moodle plugins directory
+# Listing for the Moodle Marketplace
 
 ## Name
 
@@ -6,53 +6,37 @@ Lumina Filter
 
 ## Short summary
 
-Image gallery filter for Moodle: a short code turns pictures in a page, book, label or forum post into a masonry wall, a carousel or a before and after slider. Also for folders. Needs Lumina Gallery.
+Image gallery filter for Moodle: a short code turns pictures in a page, book, label or forum post into a photo wall, a carousel or a before and after slider. Also for folders. Requires mod_lumina. Moodle 4.5 to 5.3.
 
 ## Description
 
-Lumina Filter shows pictures inside of texts as a gallery. Write one code around the pictures of a page, or give the number of a folder or of a Lumina gallery. A click on a picture opens a large view with zoom and slideshow.
+`Text filter [filter/lumina]`
 
-### Codes
+Twelve photos below each other make a very long page. Put a short code around them, and readers see a gallery. Part of the Lumina suite: **mod_lumina** (Lumina Gallery) is required and has to be installed first; the course format **format_lumina** is optional.
 
-- [lumina layout="masonry"] pictures [/lumina]: pictures that are already in the text
-- [lumina folder="123" layout="coverflow"]: pictures of a Moodle folder
-- [lumina activity="123" sort="likes" limit="6"]: pictures of a Lumina gallery
+**Highlights**
 
-The layouts are masonry (a wall), coverflow (a carousel with depth) and compare (before and after with a divider).
+- **Photo wall**: write [lumina] above the pictures and [/lumina] below them, and that is it
+- **Carousel**: one row to swipe through, with the picture in the middle in front
+- **Before and after**: two pictures under one divider to pull
+- **Large view**: a click opens each picture in full size, with zoom
+- **Pictures from a folder**: show a Moodle folder as a gallery; new photos appear by themselves
+- **Pictures from a Lumina Gallery**: for example the six the class likes best
+- **Works almost anywhere**: pages, books, labels, forum posts and quiz questions
+- **Access is respected**: readers see only pictures they could open themselves
 
-### Where it works
+*Limits: Emails and the Moodle app show plain pictures or a link. Not yet tried in Safari or on real phones.*
 
-In everything that Moodle shows as formatted text: pages, books, labels, section descriptions, forum posts and quiz questions.
+## Pictures
 
-### The Lumina suite
+The first picture is the header drawing of the README as a still PNG. The others are screenshots of a running Moodle, in this order:
 
-Lumina Filter (filter_lumina) is one of three plugins that fit together. Each has its own page in this directory.
-
-- Lumina Gallery (mod_lumina): a shared picture wall with notes, peer reviews and blind exhibitions. Mandatory. The filter uses its layouts and its large view, so install it first. https://github.com/Fliega/moodle-mod_lumina
-- Lumina Course Format (format_lumina): a course page with a banner, progress and a picture card for each section. Optional. Course page in the same style. https://github.com/Fliega/moodle-format_lumina
-
-### Quick start
-
-1. Install Lumina Gallery (mod_lumina), then this filter.
-2. Switch the filter on under Site administration, Plugins, Filters, Manage filters.
-3. Put three pictures into a page and write [lumina] before and [/lumina] after them.
-
-### Permissions
-
-Readers see only pictures that they may open themselves. Pictures of a hidden folder, of another group or of a course they cannot enter are left out. If a code does not work, teachers see a hint and learners see nothing.
-
-### Privacy and GDPR
-
-The plugin stores no personal data and sends nothing to other servers.
-
-### Accessibility
-
-Rows and dividers work with the keyboard, and image descriptions are kept. A lesson with a gallery passes the automatic checks for WCAG 2.2 AA. An audit by a person has not been done yet.
-
-### Limits
-
-- Up to 20 codes in one text and 60 pictures for each code.
-- E-mails and the Moodle App have no scripts. They show plain pictures or a link.
+1. Lumina Filter. You type a short code between two paragraphs. They see a wall of five pictures.
+2. Nine pictures on a normal Moodle page, laid out as a tidy wall in rows of equal height. Above them stands the task of the teacher: pick one picture and describe its light.
+3. The same page in the text editor: a sentence, the short code [lumina] and below it twelve small pictures. The filter turns this text into the wall of pictures.
+4. One picture of the wall opened in large view, with its title and number, buttons to zoom, to start a slide show and to close, and arrows to the next picture.
+5. Pictures of the night as a row to leaf through: a city with lit windows stands in front with its title, the pictures before and after it are half visible.
+6. Two drawings of the same street, 1950 on the left and today on the right, with a divider in the middle that learners pull to compare both.
 
 ## Tags
 
