@@ -26,9 +26,9 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'filter_lumina';
-$plugin->version = 2026123100;
+$plugin->version = 2026123105;
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '1.0.0';
-$plugin->dependencies = ['mod_lumina' => 2026123100];
+$plugin->release = '1.0.1';
+$plugin->dependencies = ['mod_lumina' => 2026123105];

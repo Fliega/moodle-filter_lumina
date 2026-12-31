@@ -56,17 +56,17 @@ banner and picture cards. It works with or without this one.
 ## Quality
 
 <details>
-<summary>27 unit tests on three databases, browser tests in Chrome and Firefox. Not tried on Safari, real phones or in the Moodle App.</summary>
+<summary>27 unit tests on two databases, browser tests in Chrome and Firefox. Not tried on Safari, real phones or in the Moodle App.</summary>
 
 <br>
 
-| What | How much (version 1.0.0) |
+| What | How much (version 1.0.1; the rows marked * were measured with 1.0.0) |
 |---|---|
-| Unit tests | 27 tests with 61 checks, on Moodle 4.5, 5.0 and 5.3, each with PostgreSQL, MariaDB and MySQL 8.4 |
-| Browser tests | 2 scenarios with 25 steps, on Moodle 4.5 and 5.3 in Chrome and Firefox, and on 5.0 in Chrome |
-| Accessibility | Automatic WCAG 2.2 AA checks of a lesson with a gallery, within the browser tests |
-| Trial | Lesson with six codes, on Moodle 4.5, 5.0 and 5.3 |
-| Appearance | Looked at from 390 to 1920 pixels wide, in light and dark mode, and with the Classic theme of Moodle 4.5 |
+| Unit tests | 27 tests with 64 checks, Moodle 5.3 (PostgreSQL, MariaDB) and 4.5 (PostgreSQL) |
+| Browser tests | 2 scenarios with 25 steps in Firefox on Moodle 5.3; in Chrome with version 1.0.0 |
+| Accessibility * | Automatic WCAG 2.2 AA checks of a lesson with a gallery, within the browser tests |
+| Trial * | Lesson with six codes, on Moodle 4.5, 5.0 and 5.3 |
+| Appearance * | Looked at from 390 to 1920 pixels wide, in light and dark mode, and with the Classic theme of Moodle 4.5 |
 
 Not tested: Safari, real phones and tablets, the Moodle App, and a screen reader used by a person. The
 [test plan](docs/TEST_PLAN.md) has the cases for a trial on your own site.

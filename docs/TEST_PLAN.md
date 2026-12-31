@@ -46,6 +46,7 @@ php admin/tool/behat/cli/run.php --tags=@filter_lumina
 - [ ] TP-24 A code in the name of an activity stays as it is, also with *Apply to: Content and headings*.
 - [ ] TP-25 Several galleries on one page: the large view of each goes only through its own pictures.
 - [ ] TP-26 Restore or copy the course: the codes in the copy show the copied folder and gallery.
+- [ ] TP-42 A picture of 1600 pixels, 300 pixels wide in the text, between the codes: the large view fills the window. *Automatic for the data: test_inline*
 
 ## Access
 
