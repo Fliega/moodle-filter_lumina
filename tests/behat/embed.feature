@@ -1,3 +1,8 @@
+# This file is part of Moodle - https://moodle.org/
+#
+# @copyright  2026 Fliega {@link http://fliega.com}
+# @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
 @filter @filter_lumina
 Feature: Pictures of a text become a gallery
   In order to look at pictures while I read
