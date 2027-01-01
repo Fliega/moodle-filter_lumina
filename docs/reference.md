@@ -49,8 +49,8 @@ course is restored or copied.
 | Moodle | 4.5 LTS to 5.3 LTS |
 | PHP | 8.1 or later, as required by the Moodle release |
 | Databases | PostgreSQL, MariaDB and MySQL 8.4 (tested) |
-| Release | 1.0.0 (stable) |
-| Dependencies | [Lumina Gallery](https://github.com/Fliega/moodle-mod_lumina) (`mod_lumina`) 1.0.0 or later |
+| Release | 1.0.1 (stable) |
+| Dependencies | [Lumina Gallery](https://github.com/Fliega/moodle-mod_lumina) (`mod_lumina`) 1.0.1 or later |
 
 ## Security and privacy
 

@@ -49,3 +49,42 @@ Feature: Pictures of a text become a gallery
     And I should see "after"
     And I should not see "[lumina"
     And ".lumina-embed" "css_element" should not exist
+
+  @javascript
+  Scenario: Two galleries on one page, seen by learners of separate groups
+    Given the following "groups" exist:
+      | name   | course | idnumber |
+      | Monday | PHOTO  | mon      |
+      | Friday | PHOTO  | fri      |
+    And the following "group members" exist:
+      | user | group |
+      | ann  | mon   |
+      | ben  | fri   |
+    And the following "activities" exist:
+      | activity | course | name     | idnumber | groupmode | requireapproval |
+      | lumina   | PHOTO  | Two rows | rows     | 1         | 0               |
+      | lumina   | PHOTO  | Harbours | harbours | 0         | 1               |
+    And the following "mod_lumina > pictures" exist:
+      | gallery  | user | title          | status |
+      | rows     | ann  | Monday morning | 1      |
+      | rows     | ben  | Friday evening | 1      |
+      | harbours | ben  | Bergen & rain  | 1      |
+      | harbours | ann  | Oslo           | 1      |
+      | harbours | ben  | Unfinished     | 0      |
+    And the following "activities" exist:
+      | activity | course | name   | content |
+      | page     | PHOTO  | Lesson | Empty   |
+    And the page "Lesson" shows the Lumina galleries "rows, harbours"
+    When I am on the "Lesson" "page activity" page logged in as "ann"
+    Then I should see "3" Lumina pictures
+    And I click on "Monday morning" "link"
+    And I should see "Picture 1 / 1" in the ".lumina-lightbox" "css_element"
+    And I press the escape key
+    And I click on "Oslo" "link"
+    And I should see "/ 2" in the ".lumina-lightbox" "css_element"
+    And I should see "Ann Mensah" in the ".lumina-lightbox" "css_element"
+    And I press the escape key
+    And I am on the "Lesson" "page activity" page logged in as "ben"
+    And I should see "3" Lumina pictures
+    And I click on "Friday evening" "link"
+    And I should see "Ben Tanaka" in the ".lumina-lightbox" "css_element"

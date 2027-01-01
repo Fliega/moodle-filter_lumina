@@ -44,18 +44,23 @@ php admin/tool/behat/cli/run.php --tags=@filter_lumina
 - [ ] TP-22 Number of a folder that does not exist: a teacher sees a hint, a learner nothing. *Automatic: embed.feature*
 - [ ] TP-23 21 codes in one text: the last one is not shown. *Automatic: test_too_many*
 - [ ] TP-24 A code in the name of an activity stays as it is, also with *Apply to: Content and headings*.
-- [ ] TP-25 Several galleries on one page: the large view of each goes only through its own pictures.
+- [ ] TP-25 Several galleries on one page: the large view of each goes only through its own pictures. *Automatic:
+      embed.feature*
 - [ ] TP-26 Restore or copy the course: the codes in the copy show the copied folder and gallery.
+- [ ] TP-43 Ten codes on one page: each opens its own large view. *Automatic: test_many*
 - [ ] TP-42 A picture of 1600 pixels, 300 pixels wide in the text, between the codes: the large view fills the window. *Automatic for the data: test_inline*
 
 ## Access
 
 - [ ] TP-30 Hidden folder: teachers see its photos in the page, learners do not. *Automatic: test_folder_access*
 - [ ] TP-31 Gallery with separate groups: two learners of different groups see different pictures in the same page.
+      *Automatic: embed.feature, test_readers*
 - [ ] TP-32 Picture that waits for approval: not in the page, not even for its author's classmates in the page source.
-- [ ] TP-33 Number of a gallery in a course in which the reader is not enrolled: no pictures.
+      *Automatic: test_readers*
+- [ ] TP-33 Number of a gallery in a course in which the reader is not enrolled: no pictures. *Automatic: test_readers*
 - [ ] TP-34 Text with a code on the front page of the site, for a gallery on the front page: visible for logged in people.
 - [ ] TP-35 Image with the address `javascript:alert(1)` between the codes: left out. *Automatic: test_inline*
+- [ ] TP-36 Page source of a lesson with a picture of a blind exhibition: neither author nor camera. *Automatic: test_blind*
 
 ## Other places
 
