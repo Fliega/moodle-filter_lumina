@@ -304,4 +304,78 @@ final class text_filter_test extends \advanced_testcase {
         $this->assertSame(2, substr_count($html, get_string('problem_toomany', 'filter_lumina')));
         $this->assertTrue(get_string_manager()->string_exists(privacy\provider::get_reason(), 'filter_lumina'));
     }
+
+    /**
+     * The same page for different readers: each gets what the gallery itself would show, and nothing else is in the source.
+     */
+    public function test_readers(): void {
+        $data = $this->getDataGenerator();
+        $generator = $data->get_plugin_generator('mod_lumina');
+        $gallery = $generator->create_instance([
+            'course' => $this->course->id, 'groupmode' => SEPARATEGROUPS, 'requireapproval' => 1,
+        ]);
+        foreach (['Monday' => 1, 'Friday' => 1, 'Waiting' => 0] as $title => $status) {
+            $people[$title] = $data->create_and_enrol($this->course);
+            $group = $data->create_group(['courseid' => $this->course->id]);
+            groups_add_member($group->id, $people[$title]->id);
+            $generator->create_item([
+                'luminaid' => $gallery->id, 'userid' => $people[$title]->id, 'title' => "$title p<0.05", 'status' => $status,
+            ]);
+        }
+        $text = "<p>[lumina activity=\"$gallery->cmid\"]</p>";
+        $this->setUser($people['Monday']);
+        $html = $this->filter($text);
+        $this->assertSame(['Monday p<0.05'], array_column($this->pictures($html), 'title'));
+        foreach (['Friday', 'Waiting', fullname($people['Friday'])] as $secret) {
+            $this->assertStringNotContainsString($secret, $html);
+        }
+        // Somebody in no group, somebody from outside, and a visitor see none of the three.
+        $this->setUser($data->create_and_enrol($this->course));
+        $this->assertStringNotContainsString('p&lt;0.05', $this->filter($text));
+        foreach ([$data->create_user(), guest_user()] as $outsider) {
+            $this->setUser($outsider);
+            $this->assertSame('', trim($this->filter($text)));
+        }
+        $this->setUser($this->teacher);
+        $this->assertCount(2, $this->pictures($this->filter($text)));
+    }
+
+    /**
+     * A text does not tell who took the pictures of a blind exhibition.
+     */
+    public function test_blind(): void {
+        $generator = $this->getDataGenerator()->get_plugin_generator('mod_lumina');
+        $gallery = $generator->create_instance(['course' => $this->course->id, 'mode' => 'blind']);
+        $author = $this->getDataGenerator()->create_and_enrol($this->course, 'student', ['lastname' => 'Brindlewood']);
+        $generator->create_item(['luminaid' => $gallery->id, 'userid' => $author->id, 'exif' => ['camera' => 'Rolleiflex']]);
+        $html = $this->filter("[lumina activity=$gallery->cmid sort=newest]");
+        $this->assertCount(1, $this->pictures($html));
+        $this->assertStringNotContainsString('Brindlewood', $html);
+        $this->assertStringNotContainsString('Rolleiflex', $html);
+    }
+
+    /**
+     * Many galleries on one page have different ids, and the cost of each does not grow with its pictures.
+     */
+    public function test_many(): void {
+        global $DB;
+        $generator = $this->getDataGenerator()->get_plugin_generator('mod_lumina');
+        $text = '';
+        foreach ([1, 12] as $pictures) {
+            $gallery = $generator->create_instance(['course' => $this->course->id]);
+            for ($i = 0; $i < $pictures; $i++) {
+                $generator->create_item(['luminaid' => $gallery->id, 'userid' => $this->teacher->id]);
+            }
+            $code = "[lumina activity=$gallery->cmid]";
+            $this->filter($code);
+            $before = $DB->perf_get_reads();
+            $this->filter($code);
+            $reads[] = $DB->perf_get_reads() - $before;
+            $text .= str_repeat("<p>$code</p>", 5);
+        }
+        $this->assertSame($reads[0], $reads[1]);
+        $this->assertLessThan(15, $reads[1]);
+        preg_match_all('/lumina-embed" id="([^"]+)"/', $this->filter($text), $found);
+        $this->assertCount(10, array_unique($found[1]));
+    }
 }
